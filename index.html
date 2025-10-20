@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Gourav Chauhan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">🎬 <span>Gourav Studio</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">My Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>I'm <span>Gourav Chauhan</span></h1>
+      <p>Creative <strong>Video Editor</strong> & <strong>Graphic Designer</strong> bringing ideas to life through visuals.</p>
+      <a href="#work" class="btn">View My Work</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      With 3+ years of experience in video editing and graphic design, I specialize in creating high-impact visuals, ad films, social media posts, and promotional videos that drive engagement and storytelling.
+    </p>
+    <p>
+      Tools I use: <strong>Adobe Premiere Pro, After Effects, Photoshop, Illustrator</strong>
+    </p>
+
+    <div class="edu-exp">
+      <h3>🎓 Education</h3>
+      <p><strong>Graduate</strong> from <strong>IGNOU University</strong></p>
+
+      <h3>💼 Internship Experience</h3>
+      <p><strong>Video Editor</strong> – <em>Small Fare Service Pvt. Ltd., Hyderabad</em></p>
+      <p>4 Months Experience in creating professional ad videos, reels, and promotional content for digital platforms.</p>
+    </div>
+  </section>
+
+  <!-- My Work Section -->
+  <section id="work" class="portfolio">
+    <h2>My Work</h2>
+    <p>Here are some of my recent projects in video editing and graphic design.</p>
+    <div class="gallery">
+
+      <div class="item" data-video="https://www.youtube.com/embed/VIDEO_ID1">
+        <img src="images/video1.jpg" alt="Video Project 1">
+        <div class="caption">Ad Video for Local Business</div>
+      </div>
+
+      <div class="item" data-video="https://www.youtube.com/embed/VIDEO_ID2">
+        <img src="images/video2.jpg" alt="Video Project 2">
+        <div class="caption">Promotional Video for Startup</div>
+      </div>
+
+      <div class="item">
+        <a href="images/design1.jpg" target="_blank">
+          <img src="images/design1.jpg" alt="Design Project 1">
+          <div class="caption">Social Media Banner Design</div>
+        </a>
+      </div>
+
+      <div class="item">
+        <a href="images/design2.jpg" target="_blank">
+          <img src="images/design2.jpg" alt="Design Project 2">
+          <div class="caption">Logo and Branding Design</div>
+        </a>
+      </div>
+
+      <div class="item">
+        <a href="images/design3.jpg" target="_blank">
+          <img src="images/design3.jpg" alt="Design Project 3">
+          <div class="caption">Event Poster Design</div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Video Lightbox Modal -->
+  <div id="videoModal" class="modal">
+    <span class="close">&times;</span>
+    <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <h2>Services</h2>
+    <div class="service-list">
+      <div class="service">
+        <h3>🎥 Video Editing</h3>
+        <p>Ad films, reels, short videos, product promos, and cinematic edits.</p>
+      </div>
+      <div class="service">
+        <h3>🎨 Graphic Design</h3>
+        <p>Logos, posters, thumbnails, banners, and social media creatives.</p>
+      </div>
+      <div class="service">
+        <h3>📱 Motion Graphics</h3>
+        <p>Animated intros, text reveals, product animations, and transitions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Let's Connect</h2>
+    <form action="https://formspree.io/f/mayourformid" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="Your Message"></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <p class="social">
+      <a href="#">Instagram</a> • 
+      <a href="#">YouTube</a> • 
+      <a href="#">Behance</a> • 
+      <a href="#">LinkedIn</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Gourav Chauhan | Designed with ❤️ by Shreeji IT Solution</p>
+  </footer>
+
+  <!-- Video Lightbox Script -->
+  <script>
+    const modal = document.getElementById('videoModal');
+    const videoFrame = document.getElementById('videoFrame');
+    const closeBtn = document.querySelector('.modal .close');
+    const videoItems = document.querySelectorAll('.portfolio .item[data-video]');
+
+    videoItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const videoURL = item.getAttribute('data-video') + "?autoplay=1";
+        videoFrame.src = videoURL;
+        modal.style.display = "flex";
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      videoFrame.src = "";
+      modal.style.display = "none";
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target == modal) {
+        videoFrame.src = "";
+        modal.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
